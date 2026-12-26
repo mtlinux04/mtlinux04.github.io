@@ -1,1 +1,146 @@
+<html>
+    <head>
+        <link rel = "stylesheet" href = css/main.css>
+    </head>
+    <body>
+        <a href = "https://mtlinux04.github.io/">Home page</a>
 
+        <h1>How to make backup using Timeshift on Linux both ways 2026 (from GUI and from command line)</h1>
+
+        <p>Timeshift is a system tool that helps to create snapshots of the file system using RSYNC or BTRFS snapshots. This utility supports scheduled snapshots, multiple backup levels and exclude filters. Snapshots can be restored while the system is running or from Live CD/USB.</p>
+        <p>Timeshift can be useful to revert the system to the state it was in before the failure by replacing the root directory without touching the home folder containing important documents and anything on, which prevents any data loss. I’ll make a video about this in more detail later. The most important thing is to understand how to make a system backup.</p>
+
+        <p>There are two ways to make backup using Timeshift:</p>
+
+        <p>1) GUI method</p>
+      
+        <p>Go to "Menu" on the search bar type "Timeshift" and click it or press "Enter".</p>
+        
+      
+        
+
+        <p>After launching Timeshift for the first time the "Setup Wizard" window will appear. You can select one of the snapshot types, RSYNC or BTRFS.</p>
+        
+
+        <p>I will show you how to make backup using Timeshift on Linux both ways. This tutorial can work on any Linux distributions. For this demonstration I will use my laptop with Manjaro Linux installed, KDE Plasma desktop environment. Let's get started.</p>
+
+        <p>Timeshift is a system tool that helps to create snapshots of the file system using RSYNC or BTRFS snapshots. This utility supports scheduled snapshots, multiple backup levels and exclude filters. Snapshots can be restored while the system is running or from Live CD/USB.</p>
+
+        <p>Timeshift can be useful to revert the system to the state it was in before the failure by replacing the root directory without touching the home folder containing important documents and anything on, which prevents any data loss. I’ll make a video about this in more detail later. The most important thing is to understand how to make a system backup.</p>
+
+        <p>There are two ways to make backup using Timeshift:</p>
+
+        <p>1) The first method we will consider is the GUI method.</p>
+        
+        <p>Go to "Menu", on the search bar type "Timeshift" and click it or press "Enter".</p>
+        <img src = "images/img01.png" alt = "Unfortunately, image is missing.">
+      
+        <p>The system will ask you to enter the password to confirm the action.</p>
+        <img src = "images/img02.png" alt = "Unfortunately, image is missing.">
+      
+        <p>After launching Timeshift for the first time the “Setup Wizard” window will appear. You can select one of the snapshot types, RSYNC or BTRFS.</p>
+        <img src = "images/img03.png" alt = "Unfortunately, image is missing.">
+
+        <p>Timeshift supports rsync snapshots on all systems. BTRFS snapshots can be supported on BTRFS systems.</p>
+
+        <p>In RSYNC mode snapshots are taken using rsync and hard-links. Common files are shared between snapshots which saves disk space. Each snapshot is a full system backup that can be browsed with a file manager. It is highly recommended to use RSYNC snapshot type on systems with any type of partitions.</p>
+
+        <p>Click “Help” drop‑down menu and review the information about RSYNC or BTRFS snapshot type. You can study the brief information again later.</p>
+        <img src = "images/img04.png" alt = "Work in progress or 'Unfortunately, image is missing.'">
+        <img src = "images/img05.png" alt = "Unfortunately, image is missing.">
+
+        <h1>Work in progress. More images coming soon...</h1>
+      
+        <p>I will choose RSYNC because it supports all file systems, which is actually the common way to create snapshots. After selecting the snapshot type click “Next” to continue setting up backup.</p>
+
+        <p>You have to wait some time while Timeshift estimates the system size.</p>
+
+        <p>Next, you have to select the snapshot location. This table contains information about all disks. Disk name, file system type, size, free space, name and label. Click “Refresh” button if a new drive is plugged into USB. It can be useful for updating information about physical drives.</p>
+
+        <p>The drive is selected by clicking on the radio button. For this demonstration I will use 128 GB USB drive, but I strongly recommend you to create backups on the external hard drive (HDD or SSD) and at least 50 GB or more. If a backup was created on an internal drive and something goes wrong with the operating system, you are taking a risk to lose the data including important documents and the backup.</p>
+
+        <p>At the bottom of the dialog, there is some brief reference information that you can review again later. Click “Next” to go further.</p>
+
+        <p>Next, select snapshot levels you want to. I would recommend you to make an automated backup to make sure you will restore the system if something goes wrong. Set the interval of the snapshots by ticking the checkbox. For me, I usually do daily backups.</p>
+
+        <p>To the right of the “Keep” inscription set the fixed count of snapshots you want to. It can be done by typing count on keyboard or pressing "-" or "+" buttons. If there are more snapshots on the external drive than it’s set on value, the most previous backup will be automatically deleted.</p>
+
+        <p>If you disable the checkbox responsible for the backup frequency, you will see the message “Scheduled snapshots are disabled”. I recommend you to set the checkbox to ensure automatic snapshot creation is working.</p>
+
+        <p>The maximum number of snapshot levels is 999, and the minimum is 1. Let’s set the optimal number to 5. Once you have selected snapshot levels and set the fixed count of snapshots click “Next” to go further.</p>
+
+        <p>Now we need to choose which directories to include in the backup. I highly recommend you to include only the root directory for creating snapshots, because if the home directory is included, there is a risk of rewriting newer files with important documents to the older ones, which is actually not very good. Once it’s done, click “Next” to go further.</p>
+
+        <p>We can see the message that says the setup has been completed.</p>
+
+        <p>To create snapshot, navigate the cursor to download icon and click “Create”. Waiting for the creation of backup to finish.</p>
+
+        <p>The popup dialog has appeared and says “Snapshot saved successfully”.</p>
+
+        <p>Please note if you try to open another instance of Timeshift, you will get the message “Another instance of timeshift is currently running!”. Only one instance of Timeshift is allowed.</p>
+
+        <p>2) The second method we will consider is command line method.</p>
+
+        <p>Before you start working with Timeshift on the terminal it is important to run commands with administrative privileges. Otherwise, you will get the message “Application needs admin access”. Therefore, use sudo on every Timeshift command. If you are running su command, enter the password to enter root account and work with Timeshift without needing to type sudo every time.</p>
+
+        <p>Step 1 – Create Your First Snapshot (CLI)</p>
+
+        <p>Timeshift works from both the GUI and command line. The command line is especially useful for servers, headless systems or when you want to script snapshot creation before running upgrades. Start by listing available storage devices with the following command “sudo timeshift --list-devices”</p>
+
+        <p>sudo timeshift --list-devices</p>
+
+        <p>Timeshift scans for partitions with Linux filesystems and selects a default backup device. After the first Timeshift run the default snapshot type will be RSYNC and the root partition will be selected by default. You can see the message which device is mounted. This output also receives information about the number of the device, mount address of the device (starts with /dev), size, file system type and label.</p>
+
+        <p>Before changing the snapshot location you have to check which disk is mounted and where the external drive is. The mount device address can be obtained in two ways:</p>
+
+        <p>1. If you have the terminal and the graphical interface, open “Dolphin” file manager, navigate the cursor to first connected device under the “Removable Devices” section and now you should see the pop-up tooltip with path address of mounted device (starts with /dev, in this case it is /dev/sda1). The same address you will find if you right-click mouse button on the external drive and click “Properties”.</p>
+
+        <p>2. If you have a command-line interface only, then we need to run the command “sudo timeshift --list-devices” to make sure no external drive is connected. Then we need to plug the USB external disk and run this command again. This is the mount address of the USB external drive.</p>
+
+        <p>The device can be specified explicitly. The command for this action is “sudo timeshift --snapshot-device /dev/sda1” and specify the device you mounted.</p>
+
+        <p>sudo timeshift --snapshot-device &lt;mount_address&gt;</p>
+
+        <p>On the first run, Timeshift creates a configuration file at /etc/timeshift/timeshift.json and defaults to RSYNC mode for ext4 filesystems. Now create your first snapshot with the following command “sudo timeshift”, --create flag to create snapshot, --comments and specify the comment inside single or double quotes, --tags and specify the tag from the list of available ones. The --tags flag categorizes the snapshot. Available tags you can see on the terminal [O (on-demand, manually created), B (boot), H (hourly), D (daily), W (weekly), and M (monthly)]. For me, I usually do daily backups. Press “Enter”.</p>
+
+        <p>sudo timeshift --create --comments "Fresh install baseline" --tags D</p>
+
+        <p>The process of creating snapshot has been started. The first snapshot takes longer because it copies all system files.</p>
+
+        <p>We have successfully saved the snapshot. The first snapshot of this Manjaro 27.1 system (X GB of data) completed in 1388s.</p>
+
+        <p>Let’s create the second snapshot to tell you about another feature of Timeshift. Subsequent snapshots are much faster because Timeshift uses rsync with hardlinks, which means only changed files are copied. A second snapshot took just 507s.</p>
+
+        <p>Step 2 – List and Manage Snapshots</p>
+
+        <p>View all existing snapshots with the following command:</p>
+
+        <p>sudo timeshift --list</p>
+
+        <p>The output shows the backup device, mode and all available snapshots.</p>
+
+        <p>To delete a specific snapshot, type “sudo timeshift”, --delete, –snapshot flag and specify its name. Press “Enter”:</p>
+
+        <p>sudo timeshift --delete --snapshot '2026-03-24_17-25-09'</p>
+
+        <p>To remove all snapshots at once, use sudo timeshift --delete-all. It is not recommended to do this on production systems where you might need a rollback point.</p>
+
+        <p>Step 3 – Schedule Automatic Snapshots</p>
+
+        <p>Manual snapshots are fine, but the real value of Timeshift comes from scheduled automatic snapshots. The configuration lives in the directory. Open it with your preferred editor with the following command:</p>
+
+        <p>sudo nano /etc/timeshift/timeshift.json</p>
+
+        <p>Set any schedule option to "true" to enable it. For me, I usually do daily backups. So, I set all schedule values to false except for daily. The count values control how many snapshots of each type Timeshift keeps before rotating old ones. For a typical workstation, enabling daily snapshots with 5 retained copies and boot snapshots with 5 copies provides good coverage without wasting disk space.</p>
+
+        <p>To save the file, press “Ctrl + O” and press “Enter”. To exit, press “Ctrl + X”.</p>
+
+        <p>I hope I’ve shed some light on this topic and now you can easily figure out how to create a snapshot. If you didn’t manage to understand anything, it’s nothing to worry about. Over time, these instructions will be available on the github.io website, where you can learn more about them. The link is in the description below this video.</p>
+
+        <p>This is how to make backup using Timeshift on Linux both ways. I hope this information was helpful. If you like this video, press the like button and subscribe to my channel to see more upcoming videos. See you next time, bye!</p>
+
+
+
+        <script src = "js/main.js"></script>
+    </body>
+</html>
