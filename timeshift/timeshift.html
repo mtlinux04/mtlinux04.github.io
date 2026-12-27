@@ -13,24 +13,6 @@
         <p>There are two ways to make backup using Timeshift:</p>
 
         <p>1) GUI method</p>
-      
-        <p>Go to "Menu" on the search bar type "Timeshift" and click it or press "Enter".</p>
-        
-      
-        
-
-        <p>After launching Timeshift for the first time the "Setup Wizard" window will appear. You can select one of the snapshot types, RSYNC or BTRFS.</p>
-        
-
-        <p>I will show you how to make backup using Timeshift on Linux both ways. This tutorial can work on any Linux distributions. For this demonstration I will use my laptop with Manjaro Linux installed, KDE Plasma desktop environment. Let's get started.</p>
-
-        <p>Timeshift is a system tool that helps to create snapshots of the file system using RSYNC or BTRFS snapshots. This utility supports scheduled snapshots, multiple backup levels and exclude filters. Snapshots can be restored while the system is running or from Live CD/USB.</p>
-
-        <p>Timeshift can be useful to revert the system to the state it was in before the failure by replacing the root directory without touching the home folder containing important documents and anything on, which prevents any data loss. I’ll make a video about this in more detail later. The most important thing is to understand how to make a system backup.</p>
-
-        <p>There are two ways to make backup using Timeshift:</p>
-
-        <p>1) The first method we will consider is the GUI method.</p>
         
         <p>Go to "Menu", on the search bar type "Timeshift" and click it or press "Enter".</p>
         <img src = "images/img01.png" alt = "Unfortunately, image is missing.">
@@ -46,7 +28,7 @@
         <p>In RSYNC mode snapshots are taken using rsync and hard-links. Common files are shared between snapshots which saves disk space. Each snapshot is a full system backup that can be browsed with a file manager. It is highly recommended to use RSYNC snapshot type on systems with any type of partitions.</p>
 
         <p>Click “Help” drop‑down menu and review the information about RSYNC or BTRFS snapshot type. You can study the brief information again later.</p>
-        <img src = "images/img04.png" alt = "Work in progress or 'Unfortunately, image is missing.'">
+        <img src = "images/img04.png" alt = "Unfortunately, image is missing.">
         <img src = "images/img05.png" alt = "Unfortunately, image is missing.">
 
         <h1>Work in progress. More images coming soon...</h1>
@@ -54,32 +36,56 @@
         <p>I will choose RSYNC because it supports all file systems, which is actually the common way to create snapshots. After selecting the snapshot type click “Next” to continue setting up backup.</p>
 
         <p>You have to wait some time while Timeshift estimates the system size.</p>
+        <img src = "images/img06.png" alt = "Unfortunately, image is missing.">
 
-        <p>Next, you have to select the snapshot location. This table contains information about all disks. Disk name, file system type, size, free space, name and label. Click “Refresh” button if a new drive is plugged into USB. It can be useful for updating information about physical drives.</p>
+        <p>Next, you have to select the snapshot location. This table contains information about all disks. Disk name, file system type, size, free space, name and label.</p>
+        <img src = "images/img07.png" alt = "Unfortunately, image is missing.">
 
+        <p>Click “Refresh” button if a new drive is plugged into USB. It can be useful for updating information about physical drives.</p>
+        <img src = "images/img08.png" alt = "Unfortunately, image is missing.">
+        
         <p>The drive is selected by clicking on the radio button. For this demonstration I will use 128 GB USB drive, but I strongly recommend you to create backups on the external hard drive (HDD or SSD) and at least 50 GB or more. If a backup was created on an internal drive and something goes wrong with the operating system, you are taking a risk to lose the data including important documents and the backup.</p>
-
+        <img src = "images/img07.png" alt = "Unfortunately, image is missing.">
+        
         <p>At the bottom of the dialog, there is some brief reference information that you can review again later. Click “Next” to go further.</p>
+        <img src = "images/img09.png" alt = "Unfortunately, image is missing.">
 
         <p>Next, select snapshot levels you want to. I would recommend you to make an automated backup to make sure you will restore the system if something goes wrong. Set the interval of the snapshots by ticking the checkbox. For me, I usually do daily backups.</p>
+        <img src = "images/img10.png" alt = "Unfortunately, image is missing.">
+        
+        <p>To the right of the "Keep" inscription set the fixed count of snapshots you want to. It can be done by typing count on keyboard or pressing "-" or "+" buttons.</p>
+        <img src = "images/img11.png" alt = "Unfortunately, image is missing.">
 
-        <p>To the right of the “Keep” inscription set the fixed count of snapshots you want to. It can be done by typing count on keyboard or pressing "-" or "+" buttons. If there are more snapshots on the external drive than it’s set on value, the most previous backup will be automatically deleted.</p>
-
+        <p>If there are more snapshots on the external drive than it’s set on value, the most previous backup will be automatically deleted.</p>
+        <img src = "images/img12.png" alt = "Unfortunately, image is missing.">
+        
         <p>If you disable the checkbox responsible for the backup frequency, you will see the message “Scheduled snapshots are disabled”. I recommend you to set the checkbox to ensure automatic snapshot creation is working.</p>
-
+        <img src = "images/img13.png" alt = "Unfortunately, image is missing.">
+        
         <p>The maximum number of snapshot levels is 999, and the minimum is 1. Let’s set the optimal number to 5. Once you have selected snapshot levels and set the fixed count of snapshots click “Next” to go further.</p>
-
+        <img src = "images/img14.png" alt = "Unfortunately, image is missing.">
+        
         <p>Now we need to choose which directories to include in the backup. I highly recommend you to include only the root directory for creating snapshots, because if the home directory is included, there is a risk of rewriting newer files with important documents to the older ones, which is actually not very good. Once it’s done, click “Next” to go further.</p>
+        <img src = "images/img15.png" alt = "Unfortunately, image is missing.">
 
         <p>We can see the message that says the setup has been completed.</p>
+        <img src = "images/img16.png" alt = "Unfortunately, image is missing.">
 
-        <p>To create snapshot, navigate the cursor to download icon and click “Create”. Waiting for the creation of backup to finish.</p>
+        <p>To create snapshot, navigate the cursor to download icon and click “Create”.</p>
+        <img src = "images/img17.png" alt = "Unfortunately, image is missing.">
+        
+        <p>Waiting for the creation of backup to finish.</p>
+        <img src = "images/img18.png" alt = "Unfortunately, image is missing.">
 
         <p>The popup dialog has appeared and says “Snapshot saved successfully”.</p>
+        <img src = "images/img19.png" alt = "Unfortunately, image is missing.">
 
         <p>Please note if you try to open another instance of Timeshift, you will get the message “Another instance of timeshift is currently running!”. Only one instance of Timeshift is allowed.</p>
-
+        <img src = "images/img20.png" alt = "Unfortunately, image is missing.">
+        
         <p>2) The second method we will consider is command line method.</p>
+
+        <h1>Work in progress. More screenshots coming soon...</h1>
 
         <p>Before you start working with Timeshift on the terminal it is important to run commands with administrative privileges. Otherwise, you will get the message “Application needs admin access”. Therefore, use sudo on every Timeshift command. If you are running su command, enter the password to enter root account and work with Timeshift without needing to type sudo every time.</p>
 
